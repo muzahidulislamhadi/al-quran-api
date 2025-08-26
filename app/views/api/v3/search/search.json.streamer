@@ -1,0 +1,15 @@
+pagy_info = @presenter.pagination
+results = @presenter.get_v3_results
+
+json.object! do
+  json.search do
+    json.object! do
+      json.query @presenter.query
+      json.total_results pagy_info.count
+      json.current_page pagy_info.page
+      json.total_pages pagy_info.pages
+
+      json.results results
+    end
+  end
+end

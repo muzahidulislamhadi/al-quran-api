@@ -1,0 +1,7 @@
+json.object! do
+  json.reciter do
+    json.partial! 'recitation',
+                  recitation: @presenter.recitation,
+                  fields: @presenter.reciter_fields
+  end
+end

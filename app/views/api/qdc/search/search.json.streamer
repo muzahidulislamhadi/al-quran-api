@@ -1,0 +1,20 @@
+pagy_info = @presenter.pagination
+
+json.object! do
+  json.result do
+    json.object! do
+      json.navigation @presenter.get_navigational_results
+      json.verses @presenter.get_verses_results
+    end
+  end
+
+  json.pagination do
+    json.object! do
+      json.per_page pagy_info.items
+      json.current_page pagy_info.page
+      json.next_page pagy_info.next
+      json.total_pages pagy_info.pages
+      json.total_records pagy_info.count
+    end
+  end
+end

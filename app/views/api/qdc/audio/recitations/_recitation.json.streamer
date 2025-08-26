@@ -1,0 +1,35 @@
+reciter = recitation.reciter
+style = recitation.recitation_style
+
+json.object! do
+  json.id recitation.id
+  json.reciter_id reciter.id
+
+  json.extract! reciter,
+                :name,
+                *fields
+ 
+  json.translated_name do
+    translated_name = reciter.translated_name
+    json.object! do
+      json.extract! translated_name, :name, :language_name
+    end
+  end
+
+  json.style do
+    json.object! do
+      if style
+        json.name style.name
+        json.language_name 'english'
+        json.description style.description
+      end
+    end
+  end
+
+  json.qirat do
+    json.object! do
+      json.name recitation.qirat_type&.name
+      json.language_name 'english'
+    end
+  end
+end
